@@ -1,0 +1,558 @@
+================================================================================
+PLAN DE SUSTENTACIÓN - TRABAJO FINAL
+Sistema de Control de Visitantes - Clínica Bella Vista
+================================================================================
+
+GRUPO: Jader, Kevyn, Juan, Aldair, Daniel
+ASIGNATURAS: Programación Distribuida + Seguridad de Software
+DURACIÓN: 35-40 minutos
+
+================================================================================
+DISTRIBUCIÓN DEL TIEMPO
+================================================================================
+
+1. JADER (8 min): Introducción + Demostración en Vivo
+2. KEVYN (7 min): Arquitectura del Sistema  
+3. ALDAIR (8 min): Programación Distribuida
+4. DANIEL (8 min): Seguridad del Software
+5. JUAN (7 min): Funcionalidades y Frontend
+6. TODOS (3 min): Conclusiones y Preguntas
+
+TOTAL: 41 minutos
+
+================================================================================
+PARTE 1: INTRODUCCIÓN (3 min) - JADER
+================================================================================
+
+1.1 Presentación del Grupo y Proyecto
+
+"Buenos días. Somos el grupo [X] y presentamos el Sistema de Control de 
+Visitantes para Clínica Bella Vista, proyecto que integra Programación 
+Distribuida y Seguridad de Software.
+
+Equipo:
+- Jader (Coordinador)
+- Kevyn (Arquitectura Backend)  
+- Juan (Funcionalidades Frontend)
+- Aldair (Programación Distribuida)
+- Daniel (Seguridad Software)"
+
+1.2 Problema y Solución
+
+"PROBLEMA: La clínica con 3 sedes necesitaba:
+✓ Control centralizado de visitantes
+✓ Seguridad en accesos
+✓ Reportes por sede
+✓ Trazabilidad de visitas
+
+SOLUCIÓN: Sistema web con:
+✓ Arquitectura cliente-servidor distribuida
+✓ Base de datos por sede
+✓ Autenticación JWT + Control de roles
+✓ Cumplimiento OWASP Top 10"
+
+1.3 Stack Tecnológico
+
+"Backend: Node.js + Express + SQLite
+Frontend: HTML5 + CSS3 + JavaScript + TailwindCSS
+Seguridad: JWT + bcrypt + Helmet + Winston
+APIs: REST con JSON"
+
+[TRANSICIÓN] "Kevyn explicará la arquitectura..."
+
+================================================================================
+PARTE 2: ARQUITECTURA (7 min) - KEVYN
+================================================================================
+
+2.1 Arquitectura en 3 Capas
+
+"CAPA 1 - PRESENTACIÓN (Frontend):
+- Interfaz web responsive
+- JavaScript vanilla para interactividad
+- Token JWT en localStorage
+
+CAPA 2 - APLICACIÓN (Backend):
+- Servidor Express.js
+- API RESTful protegida
+- Middleware: Auth, Validation, Rate Limiting
+- Controllers: Lógica de negocio
+
+CAPA 3 - DATOS:
+- central.sqlite: Usuarios, sedes, config
+- [sede].sqlite: Visitantes por sede
+✓ Aislamiento de datos por sede"
+
+2.2 Patrón MVC
+
+"MODELOS (src/models/):
+- User.js, Visitor.js, Sede.js, Report.js
+
+VISTAS (public/):
+- dashboard.html, admin_users.html, reportes.html
+
+CONTROLADORES (src/controllers/):
+- UserController, VisitorController, etc."
+
+2.3 Flujo de Petición
+
+"1. Click en 'Crear Visitante' (Frontend)
+2. fetch() POST /api/visitors + JWT token
+3. MIDDLEWARE CHAIN:
+   Helmet → CORS → Rate Limit → Auth → Validator
+4. Controller procesa
+5. Model ejecuta INSERT parametrizado
+6. Respuesta JSON al cliente
+7. Frontend actualiza tabla automáticamente"
+
+2.4 Estructura de Directorios
+
+"backend/
+├── app.js (servidor principal)
+├── src/
+│   ├── config/ (db, jwt, logger)
+│   ├── controllers/ (lógica)
+│   ├── middleware/ (auth, validation)
+│   ├── models/ (acceso a datos)
+│   └── routes/ (endpoints)
+├── public/ (frontend estático)
+└── dbs/ (bases de datos SQLite)"
+
+[TRANSICIÓN] "Aldair explicará la programación distribuida..."
+
+================================================================================
+PARTE 3: PROGRAMACIÓN DISTRIBUIDA (8 min) - ALDAIR
+================================================================================
+
+3.1 Distribución en 3 Niveles
+
+"NIVEL 1 - Cliente-Servidor:
+✓ Cliente: Navegador web
+✓ Servidor: Node.js + Express
+✓ Comunicación: HTTP/REST/JSON
+
+NIVEL 2 - Bases de Datos Distribuidas:
+✓ central.sqlite (usuarios, sedes)
+✓ sede_principal.sqlite (visitantes sede 1)
+✓ sede_gaviotas.sqlite (visitantes sede 2)  
+✓ sede_la_travesia.sqlite (visitantes sede 3)
+
+NIVEL 3 - Stateless JWT:
+✓ Sin sesiones en servidor
+✓ Escalabilidad horizontal"
+
+3.2 API RESTful
+
+"ENDPOINTS IMPLEMENTADOS:
+
+Autenticación:
+POST /api/auth/login
+
+Usuarios (admin):
+GET    /api/users
+POST   /api/users
+PUT    /api/users/:id
+DELETE /api/users/:id
+
+Visitantes:
+GET    /api/visitors
+POST   /api/visitors
+PUT    /api/visitors/:id
+DELETE /api/visitors/:id
+
+Sedes:
+GET /api/sedes
+
+Reportes:
+GET /api/reports/stats
+GET /api/reports/sede/:id"
+
+3.3 Multi-Base de Datos
+
+"VENTAJAS:
+✓ Aislamiento: Cada sede con sus datos
+✓ Performance: Consultas más rápidas
+✓ Escalabilidad: Fácil agregar sedes
+✓ Seguridad: Empleados solo su sede
+✓ Autonomía: Cada sede independiente
+
+CÓDIGO (src/config/db.js):
+
+function getSedeDB(sedeNombre) {
+    const dbPath = `dbs/${sedeNombre}.sqlite`;
+    return new sqlite3.Database(dbPath);
+}
+
+function getCentralDB() {
+    return new sqlite3.Database('dbs/central.sqlite');
+}"
+
+3.4 Comunicación Asíncrona
+
+"Cliente ejecuta fetch():
+
+const response = await fetch('/api/visitors', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+    },
+    body: JSON.stringify(data)
+});
+
+✓ Asíncrono: No bloquea UI
+✓ JSON: Estándar universal
+✓ Headers de seguridad"
+
+3.5 Escalabilidad
+
+"VERTICAL (mejorar servidor):
+- Más RAM, CPU, SSD
+
+HORIZONTAL (más servidores):
+✓ Stateless permite múltiples instancias
+✓ Load balancer distribuye peticiones
+✓ JWT válido en cualquier servidor
+
+OPTIMIZACIONES:
+✓ Consultas parametrizadas
+✓ Índices en BD
+✓ Cierre de conexiones
+✓ JSON compacto
+✓ Caché en cliente"
+
+[TRANSICIÓN] "Daniel explicará la seguridad..."
+
+================================================================================
+PARTE 4: SEGURIDAD (8 min) - DANIEL
+================================================================================
+
+4.1 OWASP Top 10 - Cumplimiento
+
+"Puntuación: 9.0/10 en cumplimiento OWASP
+
+A01 - CONTROL DE ACCESO ✅
+- JWT para autenticación
+- Roles: admin/empleado
+- Validación de sede
+
+A02 - CRIPTOGRAFÍA ✅
+- bcrypt para passwords (10 rounds)
+- JWT firmados (HS256)
+- Variables de entorno
+
+A03 - INYECCIÓN SQL ✅ (CRÍTICO)
+- Consultas parametrizadas 100%
+
+INSEGURO:
+sql = `SELECT * FROM usuarios WHERE username = '${username}'`
+
+SEGURO (nuestra implementación):
+sql = `SELECT * FROM usuarios WHERE username = ?`
+await getRow(db, sql, [username])"
+
+4.2 Autenticación JWT
+
+"PROCESO:
+1. Login → Verifica credenciales
+2. Genera JWT con datos: {id, username, rol, sede_id}
+3. Token válido 24 horas
+4. Cliente incluye en headers: Authorization: Bearer [token]
+5. Servidor verifica en cada petición
+
+VENTAJAS:
+✓ Stateless
+✓ Escalable
+✓ Autocontenido
+✓ Estándar industria"
+
+4.3 Validación de Entradas
+
+"express-validator en TODAS las entradas:
+
+body('nombre')
+    .trim()
+    .notEmpty().withMessage('Nombre requerido')
+    .isLength({ min: 2, max: 100 })
+
+body('dni')
+    .trim()
+    .isLength({ min: 6, max: 20 })
+
+body('email')
+    .optional()
+    .isEmail()
+
+CAPAS:
+1. Frontend: HTML5 (UX)
+2. Backend: express-validator (SEGURIDAD)
+3. BD: Constraints SQL (INTEGRIDAD)"
+
+4.4 Rate Limiting
+
+"Protección contra fuerza bruta:
+
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,  // 15 min
+    max: 5,                     // 5 intentos
+    message: 'Demasiados intentos'
+});
+
+router.post('/login', loginLimiter, AuthController.login);
+
+✓ Login: 5 intentos / 15 min
+✓ API: 100 peticiones / 15 min"
+
+4.5 Headers de Seguridad (Helmet)
+
+"Helmet.js configura:
+✓ Content-Security-Policy (previene XSS)
+✓ X-Content-Type-Options: nosniff
+✓ X-Frame-Options: DENY (clickjacking)
+✓ Strict-Transport-Security (HTTPS)"
+
+4.6 Logging con Winston
+
+"Registra:
+✓ Login exitoso/fallido (usuario, IP)
+✓ Acceso denegado
+✓ Operaciones CRUD
+✓ Errores del servidor
+✓ Peticiones HTTP
+
+Archivos:
+- logs/error.log
+- logs/combined.log
+- logs/access.log"
+
+[TRANSICIÓN] "Juan mostrará las funcionalidades..."
+
+================================================================================
+PARTE 5: FUNCIONALIDADES (7 min) - JUAN
+================================================================================
+
+5.1 Sistema de Login
+
+"[MOSTRAR login.html]
+- Username y password
+- Validación frontend y backend
+- Rate limiting (5 intentos)
+- JWT response
+- Redirección según rol"
+
+5.2 Dashboard Principal
+
+"[MOSTRAR dashboard.html]
+1. TARJETAS ESTADÍSTICAS:
+   - Total Visitas
+   - Visitantes Únicos
+   - Últimas 24h
+   - Últimos 7 días
+
+2. FILTROS:
+   - Por DNI
+   - Por rango de fechas
+   - Botón Buscar
+
+3. TABLA VISITANTES:
+   - 9 columnas
+   - Botones Editar/Eliminar
+   - Hover effects
+   - Responsive
+
+4. BOTÓN NUEVO VISITANTE:
+   - Modal con formulario
+   - Validación de fechas
+   - Recarga automática"
+
+5.3 Gestión de Usuarios (Admin)
+
+"[MOSTRAR admin_users.html]
+- Solo para administradores
+- CRUD completo de usuarios
+- Asignación de roles
+- Asignación de sedes
+- Desactivar usuarios"
+
+5.4 Módulo de Reportes
+
+"[MOSTRAR reportes.html]
+- Estadísticas por sede
+- Gráficos con Chart.js
+- Filtros por fecha
+- Exportación de datos
+- Visitantes por día/mes"
+
+5.5 Interfaz Responsive
+
+"✓ Diseño adaptable
+✓ TailwindCSS para estilos
+✓ Feather Icons
+✓ Animaciones CSS
+✓ Feedback visual
+✓ Mensajes de alerta"
+
+[TRANSICIÓN] "Ahora demostración en vivo..."
+
+================================================================================
+PARTE 6: DEMOSTRACIÓN EN VIVO (5 min) - JADER
+================================================================================
+
+6.1 Iniciar Sistema
+
+"[EJECUTAR EN TERMINAL]
+cd backend
+npm start
+
+✓ Servidor corriendo en http://localhost:3000"
+
+6.2 Login como Admin
+
+"[NAVEGAR A http://localhost:3000/login.html]
+- Usuario: admin
+- Password: [mostrar login]
+✓ Redirección a admin_users.html"
+
+6.3 Crear Usuario
+
+"[CLICK 'Nuevo Usuario']
+- Llenar formulario
+- Asignar rol 'empleado'
+- Asignar sede
+✓ Usuario creado exitosamente"
+
+6.4 Login como Empleado
+
+"[LOGOUT y LOGIN con nuevo usuario]
+✓ Redirección a dashboard.html
+✓ Solo ve su sede asignada"
+
+6.5 Registrar Visitante
+
+"[CLICK 'Nuevo Visitante']
+- Llenar datos del visitante
+- Seleccionar sede origen
+- Validar fechas
+✓ Visitante registrado
+✓ Tabla se actualiza automáticamente"
+
+6.6 Ver Reportes
+
+"[NAVEGAR A reportes.html]
+✓ Estadísticas visuales
+✓ Gráficos por sede
+✓ Datos en tiempo real"
+
+================================================================================
+PARTE 7: CONCLUSIONES (3 min) - TODOS
+================================================================================
+
+JADER:
+"Logramos crear un sistema completo que integra ambas asignaturas:
+✓ Arquitectura distribuida funcional
+✓ Seguridad robusta (9.0/10 OWASP)
+✓ Interfaz intuitiva y profesional"
+
+KEVYN:
+"La arquitectura MVC en 3 capas permite escalabilidad y mantenibilidad."
+
+ALDAIR:
+"Las bases de datos distribuidas por sede ofrecen aislamiento y performance."
+
+DANIEL:
+"El cumplimiento OWASP garantiza protección contra las vulnerabilidades más críticas."
+
+JUAN:
+"La interfaz responsive proporciona excelente experiencia de usuario."
+
+TODOS:
+"¿Preguntas?"
+
+================================================================================
+POSIBLES PREGUNTAS Y RESPUESTAS
+================================================================================
+
+P: ¿Por qué SQLite y no MySQL/PostgreSQL?
+R: SQLite es perfecto para este caso:
+   - Fácil despliegue (archivo único)
+   - Suficiente para tráfico medio
+   - Sin configuración de servidor
+   - Bases de datos independientes por sede
+
+P: ¿Cómo escala el sistema con más sedes?
+R: Agregar nueva sede es simple:
+   1. Crear nueva BD: [nombre_sede].sqlite
+   2. Insertar en tabla 'sedes'
+   3. El sistema la detecta automáticamente
+
+P: ¿Qué pasa si un visitante va a múltiples sedes?
+R: Se registra en la BD de cada sede visitada.
+   El DNI permite identificarlo como visitante único en reportes.
+
+P: ¿Cómo protegen contra XSS?
+R: Helmet CSP + Validación en backend + No ejecutamos HTML del usuario
+
+P: ¿Por qué no usar MongoDB?
+R: SQLite es relacional, perfecto para nuestros datos estructurados.
+   Además, las relaciones (foreign keys) son importantes.
+
+P: ¿El sistema funciona offline?
+R: El servidor debe estar activo. Cliente necesita conexión.
+   Posible mejora: Service Workers para funcionalidad offline.
+
+P: ¿Cómo manejan la concurrencia?
+R: Node.js Event Loop + SQLite locks + Transacciones
+
+P: ¿HTTPS implementado?
+R: En desarrollo HTTP. En producción HTTPS obligatorio con Let's Encrypt.
+
+================================================================================
+CONSEJOS PARA LA SUSTENTACIÓN
+================================================================================
+
+✓ Practicar en grupo al menos 2 veces
+✓ Cronometrar cada sección
+✓ Preparar código para mostrar en pantalla
+✓ Tener demostración funcionando antes
+✓ Backup: capturas de pantalla si falla demo
+✓ Cada uno domina su parte pero conoce las demás
+✓ Vestir formal o semi-formal
+✓ Hablar con confianza y claridad
+✓ Mantener contacto visual
+✓ No leer diapositivas/guión
+✓ Preparar respuestas a preguntas comunes
+
+================================================================================
+CHECKLIST PRE-SUSTENTACIÓN
+================================================================================
+
+DÍA ANTERIOR:
+[ ] Probar demo completa
+[ ] Verificar servidor funciona
+[ ] Verificar base de datos tiene datos
+[ ] Crear usuario admin y empleado de prueba
+[ ] Registrar algunos visitantes de ejemplo
+[ ] Revisar guión completo
+[ ] Ensayo grupal final
+
+DÍA DE SUSTENTACIÓN:
+[ ] Laptop cargada + cargador de respaldo
+[ ] Servidor iniciado
+[ ] Login admin y empleado listos
+[ ] Navegador en pantalla completa
+[ ] Cerrar otras apps
+[ ] Modo avión en celulares
+[ ] Agua para todos
+[ ] USB con backup (capturas, código)
+[ ] Llegar 10 min antes
+
+DURANTE SUSTENTACIÓN:
+[ ] Respirar profundo
+[ ] Hablar despacio y claro
+[ ] Mirar a profesores y compañeros
+[ ] Pasar transiciones suavemente
+[ ] Apoyar a compañeros
+[ ] Sonreír y mostrar confianza
+
+¡ÉXITO EN LA SUSTENTACIÓN!
+
+================================================================================

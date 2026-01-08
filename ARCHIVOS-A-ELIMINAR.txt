@@ -1,0 +1,355 @@
+================================================================================
+ARCHIVOS INNECESARIOS - LIMPIEZA DEL PROYECTO
+================================================================================
+
+Los siguientes archivos son de desarrollo/prueba y NO son necesarios para el
+funcionamiento del sistema. Se pueden eliminar para mantener el proyecto limpio.
+
+================================================================================
+ARCHIVOS DE DOCUMENTACIÓN TEMPORAL (Backend)
+================================================================================
+
+✗ backend/CORRECCIONES-V4-FORMULARIO.md
+  → Documento temporal de correcciones
+  
+✗ backend/DIAGNOSTICO-SELECTOR-SEDES.md
+  → Diagnóstico temporal de un bug ya resuelto
+
+================================================================================
+SCRIPTS DE PRUEBA Y DESARROLLO (Backend)
+================================================================================
+
+✗ backend/check_admin_user.js
+  → Script de prueba para verificar usuario admin
+  
+✗ backend/check_tables.js
+  → Script de prueba para verificar tablas en BD
+  
+✗ backend/create_test_user.js
+  → Script para crear usuarios de prueba
+  
+✗ backend/delete_test_user.js
+  → Script para eliminar usuarios de prueba
+  
+✗ backend/delete_problematic_visitor.js
+  → Script temporal para resolver un bug específico
+  
+✗ backend/fixed_server.js
+  → Versión temporal del servidor durante debug
+  
+✗ backend/simple_server.js
+  → Servidor simplificado para pruebas
+  
+✗ backend/mock_server.js
+  → Servidor mock para testing
+  
+✗ backend/mock_sqlite3.js
+  → Mock de SQLite para testing
+  
+✗ backend/seed_test_data.js
+  → Script para insertar datos de prueba
+  
+✗ backend/generate_hash.js
+  → Utilidad para generar hashes bcrypt
+  → NOTA: Puede conservarse si quieren generar passwords manualmente
+  
+✗ backend/kill_port_3000.js
+  → Script para matar proceso en puerto 3000
+  → NOTA: Útil en Windows si el puerto queda ocupado
+
+================================================================================
+ARCHIVOS DE AUDITORÍA NO UTILIZADOS (Backend)
+================================================================================
+
+✗ backend/migration_auditoria.sql
+  → Migración de auditoría que NO se implementó finalmente
+  
+✗ backend/migration_visitantes.sql
+  → Migración de visitantes que NO se implementó finalmente
+  
+✗ backend/run_migrations.js
+  → Script para ejecutar migraciones no utilizadas
+  
+✗ backend/test_auditoria.js
+  → Test para auditoría no implementada
+
+RAZÓN: Se decidió mantener el sistema simple sin auditoría compleja.
+
+================================================================================
+SCRIPTS DE REINICIO DUPLICADOS (Backend)
+================================================================================
+
+PROBLEMA: Hay 6 scripts de reinicio, solo necesitamos 1 o 2.
+
+✗ backend/reiniciar_servidor.bat (Windows)
+✗ backend/reiniciar_servidor.sh (Linux/Mac)
+✗ backend/reiniciar_sistema.bat (Windows)
+✗ backend/reiniciar_sistema.sh (Linux/Mac)
+✗ backend/reiniciar_sistema_v4.bat (Windows)
+✗ backend/reiniciar_sistema_v4_linux.sh (Linux/Mac)
+
+CONSERVAR SOLO:
+✓ backend/reiniciar_sistema_v4.bat (para Windows)
+✓ backend/reiniciar_sistema_v4_linux.sh (para Linux/Mac)
+
+ELIMINAR los otros 4.
+
+================================================================================
+ARCHIVOS DEL MODELO UserAudit/UserActivity (Backend/src/models)
+================================================================================
+
+✗ backend/src/models/UserAudit.js
+  → Modelo para auditoría de usuarios NO implementado
+  
+✗ backend/src/models/UserActivity.js
+  → Modelo para actividad de usuarios NO implementado
+
+RAZÓN: Se simplificó el sistema eliminando la capa de auditoría compleja.
+
+================================================================================
+RESUMEN DE ELIMINACIÓN
+================================================================================
+
+TOTAL A ELIMINAR: ~20 archivos
+
+CATEGORÍAS:
+- Documentación temporal: 2 archivos
+- Scripts de prueba: 10 archivos
+- Migración auditoría: 4 archivos
+- Scripts reinicio duplicados: 4 archivos
+- Modelos no usados: 2 archivos
+
+ESPACIO LIBERADO: ~50-100 KB (archivos pequeños)
+
+BENEFICIOS:
+✓ Proyecto más limpio y profesional
+✓ Menos confusión sobre qué archivos son importantes
+✓ Fácil identificación de archivos core
+✓ Mejor presentación en sustentación
+
+================================================================================
+ARCHIVOS ESENCIALES QUE SE CONSERVAN
+================================================================================
+
+BACKEND - RAÍZ:
+✓ app.js (servidor principal)
+✓ package.json (dependencias)
+✓ package-lock.json (versiones exactas)
+✓ init_system.js (inicialización del sistema)
+✓ create_sede_dbs.js (crear BDs de sedes)
+✓ db_setup.sql (esquema de BD central)
+✓ seed_sedes.sql (datos iniciales de sedes)
+✓ .env (variables de entorno)
+✓ .gitignore
+
+BACKEND - src/:
+✓ config/ (db.js, jwt.js, logger.js)
+✓ controllers/ (todos los controladores)
+✓ middleware/ (Auth.js, authorization.js, validator.js, rateLimiter.js)
+✓ models/ (User.js, Visitor.js, Sede.js, Report.js)
+✓ routes/ (todas las rutas)
+
+BACKEND - public/:
+✓ Todos los archivos HTML
+✓ Carpeta js/ (todos los scripts)
+✓ Carpeta style/ (todos los CSS)
+
+BACKEND - dbs/:
+✓ central.sqlite (BD principal)
+✓ sede_*.sqlite (BDs de cada sede)
+
+RAÍZ DEL PROYECTO:
+✓ MEDIDAS-SEGURIDAD-OWASP.txt (documento de seguridad)
+✓ AUDITORIA-SEGURIDAD-OWASP.md (auditoría completa)
+✓ PLAN-SUSTENTACION-GRUPAL.txt (este documento)
+✓ README.md (si existe)
+
+================================================================================
+COMANDOS PARA ELIMINAR (Ejecutar desde raíz del proyecto)
+================================================================================
+
+WINDOWS (PowerShell o CMD):
+
+cd backend
+del CORRECCIONES-V4-FORMULARIO.md
+del DIAGNOSTICO-SELECTOR-SEDES.md
+del check_admin_user.js
+del check_tables.js
+del create_test_user.js
+del delete_test_user.js
+del delete_problematic_visitor.js
+del fixed_server.js
+del simple_server.js
+del mock_server.js
+del mock_sqlite3.js
+del seed_test_data.js
+del generate_hash.js
+del kill_port_3000.js
+del migration_auditoria.sql
+del migration_visitantes.sql
+del run_migrations.js
+del test_auditoria.js
+del reiniciar_servidor.bat
+del reiniciar_servidor.sh
+del reiniciar_sistema.bat
+del reiniciar_sistema.sh
+del src\models\UserAudit.js
+del src\models\UserActivity.js
+
+LINUX/MAC (Terminal):
+
+cd backend
+rm CORRECCIONES-V4-FORMULARIO.md
+rm DIAGNOSTICO-SELECTOR-SEDES.md
+rm check_admin_user.js
+rm check_tables.js
+rm create_test_user.js
+rm delete_test_user.js
+rm delete_problematic_visitor.js
+rm fixed_server.js
+rm simple_server.js
+rm mock_server.js
+rm mock_sqlite3.js
+rm seed_test_data.js
+rm generate_hash.js
+rm kill_port_3000.js
+rm migration_auditoria.sql
+rm migration_visitantes.sql
+rm run_migrations.js
+rm test_auditoria.js
+rm reiniciar_servidor.bat
+rm reiniciar_servidor.sh
+rm reiniciar_sistema.bat
+rm reiniciar_sistema.sh
+rm src/models/UserAudit.js
+rm src/models/UserActivity.js
+
+================================================================================
+VERIFICACIÓN POST-LIMPIEZA
+================================================================================
+
+Después de eliminar, verificar que el sistema sigue funcionando:
+
+1. Iniciar el servidor:
+   npm start
+
+2. Abrir navegador:
+   http://localhost:3000/login.html
+
+3. Hacer login:
+   Usuario: admin
+   Password: [tu password]
+
+4. Verificar funcionalidades:
+   ✓ Dashboard carga correctamente
+   ✓ Crear visitante funciona
+   ✓ Editar visitante funciona
+   ✓ Eliminar visitante funciona
+   ✓ Gestión de usuarios funciona (admin)
+   ✓ Reportes se generan correctamente
+
+Si todo funciona → ¡Limpieza exitosa! ✓
+
+================================================================================
+ESTRUCTURA FINAL DEL PROYECTO (Limpio)
+================================================================================
+
+clinica-bella-vista/
+│
+├── backend/
+│   ├── app.js ⭐
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── init_system.js
+│   ├── create_sede_dbs.js
+│   ├── db_setup.sql
+│   ├── seed_sedes.sql
+│   ├── reiniciar_sistema_v4.bat
+│   ├── reiniciar_sistema_v4_linux.sh
+│   │
+│   ├── src/
+│   │   ├── config/
+│   │   │   ├── db.js
+│   │   │   ├── jwt.js
+│   │   │   └── logger.js
+│   │   │
+│   │   ├── controllers/
+│   │   │   ├── AuthController.js
+│   │   │   ├── UserController.js
+│   │   │   ├── VisitorController.js
+│   │   │   ├── SedeController.js
+│   │   │   └── ReportController.js
+│   │   │
+│   │   ├── middleware/
+│   │   │   ├── Auth.js
+│   │   │   ├── authorization.js
+│   │   │   ├── validator.js
+│   │   │   └── rateLimiter.js
+│   │   │
+│   │   ├── models/
+│   │   │   ├── User.js
+│   │   │   ├── Visitor.js
+│   │   │   ├── Sede.js
+│   │   │   └── Report.js
+│   │   │
+│   │   └── routes/
+│   │       ├── AuthRoutes.js
+│   │       ├── UserRoutes.js
+│   │       ├── VisitorRoutes.js
+│   │       ├── SedeRoutes.js
+│   │       └── ReportRoutes.js
+│   │
+│   ├── public/
+│   │   ├── login.html
+│   │   ├── dashboard.html
+│   │   ├── admin_users.html
+│   │   ├── reportes.html
+│   │   ├── js/
+│   │   │   ├── script.js
+│   │   │   ├── navigation.js
+│   │   │   ├── dashboard_script.js
+│   │   │   ├── admin_users_script.js
+│   │   │   ├── reportes_script.js
+│   │   │   └── datetime.js
+│   │   └── style/
+│   │       └── main.css
+│   │
+│   ├── dbs/
+│   │   ├── central.sqlite
+│   │   ├── sede_principal.sqlite
+│   │   ├── sede_gaviotas.sqlite
+│   │   └── sede_la_travesia.sqlite
+│   │
+│   └── logs/
+│       ├── access.log
+│       ├── error.log
+│       └── combined.log
+│
+├── MEDIDAS-SEGURIDAD-OWASP.txt ⭐
+├── AUDITORIA-SEGURIDAD-OWASP.md ⭐
+├── PLAN-SUSTENTACION-GRUPAL.txt ⭐
+├── ARCHIVOS-A-ELIMINAR.txt (este archivo)
+└── README.md
+
+⭐ = Archivo esencial
+
+TOTAL DE ARCHIVOS (aproximado): 40-45 archivos
+(Reducido de ~65 archivos originalmente)
+
+================================================================================
+RECOMENDACIÓN FINAL
+================================================================================
+
+ANTES DE LA SUSTENTACIÓN:
+1. Hacer backup completo del proyecto
+2. Eliminar archivos innecesarios
+3. Probar que todo funcione
+4. Si algo falla, restaurar del backup
+
+DESPUÉS DE APROBAR:
+- Pueden conservar el backup con todos los archivos
+- El proyecto limpio es mejor para portfolio/GitHub
+
+¡Proyecto listo para sustentación profesional! 🎓
+
+================================================================================
